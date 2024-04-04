@@ -33,9 +33,9 @@ Estos son los diferentes usos del lenguaje Java Script :
 De JavaScript se dice que es un lenguaje del lado del cliente, es decir que los scripts son ejecutados por el navegador del usuario (cliente). Esto difiere de los llamados lenguajes de script del lado del servidor que son ejecutadas por el servidor web. Este es el caso de lenguajes como PHP.
 JS es un lenguaje que permite programar sin necesidad de crear clases.
 
-JavaScript es un lenguaje de programación o de secuencias de comandos que te permite implementar funciones complejas en páginas web, cada vez que una página web hace algo más que sentarse allí y mostrar información estática para que la veas, muestra oportunas actualizaciones de contenido, mapas interactivos, animación de Gráficos 2D/3D, desplazamiento de máquinas reproductoras de vídeo, etc., puedes apostar que probablemente JavaScript está involucrado. Es la tercera capa del pastel de las tecnologías web estándar, dos de las cuales (HTML y CSS) hemos cubierto con mucho más detalle en otras partes del Área de aprendizaje.
+JavaScript es un lenguaje de programación o de secuencias de comandos que te permite implementar funciones complejas en páginas web, cada vez que una página web hace algo más que sentarse allí y mostrar información estática para que la veas, muestra oportunas actualizaciones de contenido, mapas interactivos, animación de Gráficos 2D/3D, desplazamiento de máquinas reproductoras de vídeo, etc., puedes apostar que probablemente JavaScript está involucrado. 
 
-JavaScript es un lenguaje de secuencias de comandos que te permite crear contenido de actualización dinámica, controlar multimedia, animar imágenes y prácticamente todo lo demás. (Está bien, no todo, pero es sorprendente lo que puedes lograr con unas pocas líneas de código JavaScript).
+JavaScript es un lenguaje de secuencias de comandos que te permite crear contenido de actualización dinámica, controlar multimedia, animar imágenes y prácticamente todo lo demás. (Es sorprendente lo que puedes lograr con unas pocas líneas de código JavaScript).
 
 JavaScript: Aunque su nombre incluye “Java”, no tiene relación directa con Java. Fue creado por Netscape para mejorar la interactividad en páginas web. JavaScript se ejecuta en el navegador del cliente y se utiliza principalmente para crear sitios web dinámicos.
 
@@ -46,7 +46,8 @@ Funciona mediante bucles de eventos. No puede pasar a la siguiente actividad has
 JavaScript: tiene varias ventajas:
 
 **Interacción en el Navegador:** JavaScript se ejecuta directamente en los navegadores web, lo que permite crear sitios web interactivos y dinámicos. Puede responder a eventos del usuario, como hacer clic en botones o mover el’ mouse’.
-Facilidad de Aprendizaje: La sintaxis de JavaScript es más flexible y menos estricta que otros lenguajes. Esto facilita su aprendizaje para principiantes y permite una curva de aprendizaje más suave.
+
+**Facilidad de Aprendizaje:** La sintaxis de JavaScript es más flexible y menos estricta que otros lenguajes. Esto facilita su aprendizaje para principiantes y permite una curva de aprendizaje más suave.
 
 **Versatilidad:** JavaScript se utiliza tanto en el lado del cliente (navegador) como en el lado del servidor (Node.js). Esto lo hace versátil y adecuado para aplicaciones web completas.
 
@@ -433,11 +434,14 @@ if (edad >= 18) console.log('Eres mayor de edad')
 else console.log('Eres menor de edad')
 ```
 Sin embargo, es recomendable que mientras estés aprendiendo siempre escribas las llaves. Esto te ayudará a evitar errores y a que tu código sea más legible.
-Switch
+
+**Switch**
+
 En JavaScript, la sentencia switch es una estructura de control que nos permite ejecutar diferentes bloques de código dependiendo del valor de una expresión. Esta estructura es útil cuando queremos realizar diferentes acciones basadas en una única variable.
 
 Sintaxis
-La sentencia switch evalúa una expresión, comparando el valor con los diferentes casos que le hemos definido. Si hay coincidencia ejecuta el bloque de código asociado. Para ello, se utiliza la sentencia break para separar cada caso y evitar que se sigan evaluando el resto de casos.
+La sentencia switch evalúa una expresión, comparando el valor con los diferentes casos que le hemos definido. 
+Si hay coincidencia ejecuta el bloque de código asociado. Para ello, se utiliza la sentencia 'break' para separar cada caso y evitar que se sigan evaluando el resto de casos.
 ```
 switch (expresión) {
   case valor1:
