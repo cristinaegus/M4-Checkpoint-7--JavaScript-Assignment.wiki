@@ -320,12 +320,396 @@ Tenemos varias estructuras de control condicionales:
 
 ![Condicionales JS4](https://github.com/cristinaegus/M4-Checkpoint-7--JavaScript-Assignment/assets/151626172/08280a58-5079-421d-9508-8e2d8fd66825)
 
+Ejemplos de las diferentes sintaxis:
+
+En JavaScript usamos la palabra reservada if para crear un bloque condicional, así:
+```
+if (condición) {
+  // código que se ejecuta si la condición es verdadera
+}
+```
+ Ponemos la condición entre paréntesis y el código se ejecuta si la condición entre llaves es true. Si la condición es false, el código no se ejecuta.
+
+Imagina que quieres mostrar un mensaje si la edad de un usuario es mayor o igual a 18 años. Podrías hacerlo así:
+
+```
+const edad = 18
+
+if (edad >= 18) {
+  console.log('Eres mayor de edad')
+}
+else
+```
+Es posible utilizar la palabra clave else para ejecutar un bloque de código diferente si la condición es falsa:
+```
+const edad = 17
+
+if (edad >= 18) {
+  console.log('Eres mayor de edad')
+} else {
+  console.log('Eres menor de edad')
+}
+```
+Esto es útil para ejecutar un bloque de código u otro dependiendo de si se cumple o no una condición.
+```
+else if
+```
+También podemos utilizar la palabra clave else if para comprobar más de una condición:
+```
+const edad = 17
+
+if (edad >= 18) {
+  console.log('Eres mayor de edad')
+} else if (edad >= 16) {
+  console.log('Eres casi mayor de edad')
+} else {
+  console.log('Eres menor de edad')
+}
+```
+El programa comprueba la primera condición. Si es true, ejecuta el código dentro del bloque if. Si es false, comprueba la siguiente condición. Si es true, ejecuta el código dentro del bloque else if. Si es false, ejecuta el código dentro del bloque else.
+
+Dicho de otra forma, entrará en el primer bloque que cumpla la condición y no entrará en los demás. Si no cumple ninguna, entonces entrará en el bloque else.
+
+Anidación de condicionales:
+Es posible anidar condicionales dentro de otros condicionales. Por ejemplo:
+```
+const edad = 17
+const tieneCarnet = true
+
+if (edad >= 18) {
+  if (tieneCarnet) {
+    console.log('Puedes conducir')
+  } else {
+    console.log('No puedes conducir')
+  }
+} else {
+  console.log('No puedes conducir')
+}
+
+```
+En muchas ocasiones vas a querer evitar la anidación innecesaria de condicionales ya que se hacen difíciles de leer y mantener. En estos casos es mejor utilizar operadores lógicos para crear la condición:
+
+```
+const edad = 17
+const tieneCarnet = true
+
+// si es mayor de edad y tiene carnet entonces...
+if (edad >= 18 && tieneCarnet) {
+  console.log('Puedes conducir')
+} else {
+  console.log('No puedes conducir')
+}
+```
+Otra técnica muy interesante es la de guardar el resultado de la condición en una variable, para que tus condiciones sean mucho más legibles:
+```
+const edad = 17
+const tieneCarnet = true
+const puedeConducir = edad >= 18 && tieneCarnet
+
+if (puedeConducir) {
+  console.log('Puedes conducir')
+} else {
+  console.log('No puedes conducir')
+}
+```
+Hemos mejorado la legibilidad de nuestro código ¡Es mucho más fácil de leer y entender! A este tipo de técnica se le llama refactorización y consiste en mejorar el código sin cambiar su comportamiento.
+
+La importancia de las llaves
+Es importante que sepas que las llaves {} no siempre son obligatorios. Si el bloque de código sólo tiene una línea, puedes omitir las llaves:
+```
+const edad = 17
+
+if (edad >= 18)
+  console.log('Eres mayor de edad')
+else
+  console.log('Eres menor de edad')
+
+```
+También lo puedes escribir en la misma línea:
+```
+const edad = 18
+
+if (edad >= 18) console.log('Eres mayor de edad')
+else console.log('Eres menor de edad')
+```
+Sin embargo, es recomendable que mientras estés aprendiendo siempre escribas las llaves. Esto te ayudará a evitar errores y a que tu código sea más legible.
+Switch
+En JavaScript, la sentencia switch es una estructura de control que nos permite ejecutar diferentes bloques de código dependiendo del valor de una expresión. Esta estructura es útil cuando queremos realizar diferentes acciones basadas en una única variable.
+
+Sintaxis
+La sentencia switch evalúa una expresión, comparando el valor con los diferentes casos que le hemos definido. Si hay coincidencia ejecuta el bloque de código asociado. Para ello, se utiliza la sentencia break para separar cada caso y evitar que se sigan evaluando el resto de casos.
+```
+switch (expresión) {
+  case valor1:
+    // código a ejecutar si la expresión coincide con valor1
+    break
+
+  case valor2:
+    // código a ejecutar si la expresión coincide con valor2
+    break
+  default:
+    // código a ejecutar si la expresión no coincide con ningún valor
+    break
+}
+```
+La condición de default es opcional. No es obligatorio que la uses si no la necesitas. Es como el else de las condiciones if.
 
 
 
 # ¿Qué es un operador ternario?
 
+El operador condicional (ternario) es el único operador en JavaScript que tiene tres operandos. Este operador se usa con frecuencia como atajo para la instrucción if.
+El operador ternario es una alternativa al condicional if/else de una forma mucho más compacta y breve, que en muchos casos resulta más legible. Sin embargo, hay que tener cuidado, porque su sobreutilización puede ser contraproducente y producir un código más difícil de leer.
+
+La sintaxis de un operador ternario es la siguiente:
+
+Sintaxis:
+
+
+condición    ?    expr1   :   expr2
+
+Parámetros  condición
+Una expresión que se evalúa como true o false.
+
+expr1, expr2
+
+Expresión con valores de algún tipo.
+
+Descripción:
+Si la condición es true, el operador retorna el valor de la expr1; de lo contrario, devuelve el valor de expr2. Por ejemplo, para mostrar un mensaje diferente en función del valor de la variable is Member, se puede usar esta declaración:
+```
+"La Cuota es de:  " + (isMember ? "$2.00" : "$10.00");
+```
+También puedes asignar variables dependiendo del resultado de la condición ternaria:
+
+También puede usar operaciones ternarias en espacio vacío con el propósito de realizar diferentes operaciones:
+```
+var stop = false,
+  age = 16;
+
+age > 18 ? location.assign("continue.html") : (stop = true);
+```
+
+También puede realizar más de una operación por caso, separándolas con una coma:
+
+```
+var stop = false,
+  age = 23;
+
+age > 18
+  ? (alert("OK, puedes continuar."), location.assign("continue.html"))
+  : ((stop = true), alert("Disculpa, eres menor de edad!"));
+
+```
+Para entenderlo bien, vamos a reescribir el ejemplo de los temas anteriores utilizando este operador ternario. En dos pasos 
+
+ Primero, el ejemplo utilizando estructuras if/else:
+
+
+
+```
+let nota = 7;
+console.log("He realizado mi examen. Mi resultado es el siguiente:");
+
+if (nota < 5) {
+  // Acción A: nota es menor que 5
+  calificacion = "suspendido";
+} else {
+  // Acción B: Cualquier otro caso diferente a A (nota es mayor o igual que 5)
+  calificacion = "aprobado";
+}
+
+console.log("Estoy", calificacion);
+
+```
+
+Segundo, vamos a reescribirlo utilizando un operador ternario:
+
+
+```
+let nota = 7;
+console.log("He realizado mi examen. Mi resultado es el siguiente:");
+
+// Operador ternario: (condición ? verdadero : falso)
+let calificacion = nota < 5 ? "suspendido" : "aprobado";
+
+console.log("Estoy", calificacion);
+
+```
+
+
+Observa que guardamos en calificación el resultado del operador ternario.
+La condición es nota < 5, se escribe al principio, previo al ?.
+Si la condición es cierta, el ternario devuelve "suspendido".
+Si la condición es falsa, el ternario devuelve "aprobado".
+Este ejemplo hace exactamente lo mismo que el ejemplo anterior del if/else. La idea del operador ternario es que podemos condensar mucho código y tener un if en una sola línea. Es muy práctico, legible e ideal para ejemplos pequeños donde almacenamos la información en una variable para luego utilizarla.
+Operador ternario anidado:
+Sin embargo, hay que tener cuidado, ya que los operadores ternarios sólo se recomiendan cuando se trata de if muy pequeños. Si intentasemos realizar una comprobación de if múltiples con el operador ternario, la sintaxis puede resultar compleja y difícil de leer. Observa el siguiente ejemplo con múltiples if / else:
+```
+let nota = 7;
+console.log("He realizado mi examen.");
+
+if (nota < 5) {
+  calificacion = "Insuficiente";
+} else if (nota < 6) {
+  calificación = "Suficiente";
+} else if (nota < 8) {
+  calificacion = "Bien";
+} else if (nota <= 9) {
+  calificacion = "Notable";
+} else {
+  calificacion = "Sobresaliente";
+}
+
+console.log("He obtenido un", calificacion);
+```
+Vamos a trasladarlo a un nuevo ejemplo utilizando operadores ternarios anidados:
+```
+let nota = 7;
+console.log("He realizado mi examen.");
+
+let calificacion =
+  nota < 5 ? "Insuficiente" :
+  nota < 6 ? "Suficiente" :
+  nota < 8 ? "Bien" :
+  nota <= 9 ? "Notable" :
+  "Sobresaliente";
+
+console.log("He obtenido un", calificacion);
+```
+Observa que lo que tenemos en este ejemplo son múltiples operadores ternarios anidados uno dentro de otro. El "valor falso" del primer operador ternario, es un nuevo operador ternario, que a su vez su valor falso es un nuevo operador ternario, y así con varios casos más.
+
+Aunque en principio puede resultar interesante porque es bastante compacto y se escribe poco código, se trata de una estructura y sintaxis extraña, por lo que recuerda que los operadores ternarios anidados no suelen estar muy bien vistos.
+
+
+
 # ¿Cuál es la diferencia entre una declaración de función y una expresión de función?
 
+Mientras que una declaración de función es en JavaScript  una forma tradicional de definir una función. Se caracteriza por usar la palabra clave’ function’, seguida de un nombre para la función, y luego un bloque de código entre llaves. Veamos un ejemplo:
+
+```
+
+function saludar(nombre) {
+    console.log("¡Hola, " + nombre + "!");
+}
+
+saludar("Juan"); // Imprimirá "¡Hola, Juan!"
+```
+En esta declaración de función:
+saludar es el nombre de la función.
+
+nombre es un parámetro que se espera recibir cuando llamamos a la función.
+
+El bloque de código dentro de las llaves contiene las instrucciones que se ejecutarán cuando se invoque la función.
+Las declaraciones de función son útiles cuando deseas definir una función que se pueda llamar desde cualquier parte de tu código. Además, el nombre de la función te permite referirte a ella fácilmente y facilita el seguimiento en el depurador.
+
+Recuerda que también existen expresiones de función, donde creas una función dentro de una expresión o como parte de otra construcción sintáctica. Ambas formas tienen sus usos específicos y pueden ser poderosas herramientas en JavaScript
+
+
+Una function expression es una función que se asigna a una variable. 
+
+Por ejemplo:
+
+```
+// esto es una function expression
+const sum = function (a, b) {
+  return a + b
+}
+
+// esto es una declaración de función
+function sum(a, b) {
+  return a + b
+}
+```
+
+¡’function’ no tiene nombre en la function expression!
+ Cuando una función no tiene nombre se le llama función anónima. Aunque en este caso, la función está asignada a una variable que sí tiene nombre y por eso podremos utilizarla más adelante.
+
+Con la function expression, a la función se asigna a la variable sum. Esto significa que podemos llamar a la función usando el nombre de la variable:
+```
+sum(1, 2) // 3
+```
+El comportamiento es muy similar al de una función declarada con la palabra clave function.
+ Sin embargo, hay una diferencia muy importante entre ambas que debes conocer:
+ el hoisting.
+
+**Hoisting**
+El hoisting es un término que se usa para describir cómo JavaScript parece que mueve las declaraciones funciones al principio del código, de forma que las puedes usar incluso antes de declararlas. Por ejemplo:
+```
+sum(1, 2) // 3
+
+function sum(a, b) {
+  return a + b
+}
+
+```
+
+Aquí primero usamos la función y la declaramos luego. ¡Y funciona! ¿Cómo puede ser? ¿No debería darnos un error ya que la función todavía no existe?
+
+Lo que está pasando es que JavaScript asigna en memoria durante la fase de compilación las declaraciones de funciones y por eso al ejecutarse el código tiene acceso a esa posición de memoria a la que se refiere la función.
+
+Eso sería la explicación técnica del hoisting, pero si te sirve de ayuda, puedes pensar que es como si JavaScript moviese las declaraciones de funciones al principio del código.
+
+¿Y qué pasa con las function expression?
+Pues que no se aplica el hoisting.
+ 
+Por ejemplo:
+```
+sum(1, 2)
+ //  ReferenceError: sum is not defined
+
+const sum = function (a, b) {
+  return a + b
+}
+```
+
+
 # ¿Qué es la palabra clave "this" en JS?
+En JavaScript, la palabra clave ‘this’ siempre se refiere a un objeto. Su comportamiento varía según cómo y dónde se la llame. Veamos algunos casos comunes y cómo se comporta:
+
+Contexto de’ this’ en una función:
+Cuando se utiliza dentro de una función,  ‘this’ apunta al objeto al que está vinculado. Responde a la pregunta “¿de dónde debería obtener algún valor o datos?”. 
+
+Por ejemplo:
+
+
+```
+function saludar() {
+    console.log(this.nombre + ' está llamando');
+}
+const persona = { nombre: 'Juan' };
+persona.saludar = saludar;
+persona.saludar(); // Imprimirá "Juan está llamando"
+```
+En este caso, ‘this’ se refiere al objeto persona y obtiene la propiedad nombre de allí.
+
+Tipos de enlaces en JavaScript:
+Por lo general, existen cuatro tipos de enlaces:
+Por defecto (predeterminado): Si la función que contiene la referencia this es una función independiente, está vinculada al objeto global.
+
+```
+function alerta() {
+    console.log(this.nombre + ' está llamando');
+}
+const nombre = 'Kingsley';
+alerta(); // Imprimirá "Kingsley está llamando"
+```
+En este caso, como alerta() es una función independiente, está vinculada al ámbito global.
+Implícito: Cuando llamas a una función usando el punto, this está implícitamente vinculado al objeto desde el que se llama a la función. Por ejemplo:
+```
+const miObjeto = { mensaje: 'Hola' };
+function mostrarMensaje() {
+    console.log(this.mensaje);
+}
+miObjeto.mostrar = mostrarMensaje;
+miObjeto.mostrar(); // Imprimirá "Hola"
+
+```
+Aquí, dado que mostrar se llama desde miObjeto, this está vinculada a miObjeto.
+
+En resumen,’ this’ en JavaScript se refiere al objeto en el contexto actual. 
+Su valor depende de cómo se invoca la función y del tipo de enlace utilizado.
+
+
+
 
