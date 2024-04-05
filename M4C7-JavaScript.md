@@ -19,6 +19,18 @@ La consola nos permite ejecutar código JavaScript en tiempo real y ver el resul
 
 //**//Recuerda que llamamos código a las instrucciones que le damos a la computadora para que haga algo.
 
+Además de la consola del navegador existen también otras herramientas en línea para crear código en JavaScript y en otros lenguajes como por ejemplo CodePen .
+CodePen es una herramienta de desarollo y al mismo tiempo una red social, lo que significa que, más allá de poder seguir a las personas, dar 'like' en los códigos y dejar comentarios, también tenemos en las manos un editor de código online, donde las personas que ya saben o que quieren aprender programación, pueden escribir tus códigos.
+
+Y todo esto sin necesitar descargar ningún programa, tan solo con acceder al sítio codepen.io desde de tu computadora, teléfono o tablet.
+
+
+Ejemplo:
+![codepen2](https://github.com/cristinaegus/M4-Checkpoint-7--JavaScript-Assignment/assets/151626172/333e5e05-fa0d-4ba1-9a0f-ef151e4161e7)
+
+
+
+
 Otra diferencia con otros lenguajes de programación es que su curva de aprendizaje para iniciarte es muy corta ya que en muy poco tiempo puedes empezar a hacer cosas interesantes. Para alcanzar a ser un buen programador en JavaScript necesitarás años de práctica, pero para empezar a hacer cosas interesantes bastará con poco tiempo.
 
 Por si fuera poco, JavaScript es uno de los lenguajes de programación más demandados en el mercado laboral. Es normal, ya que es un lenguaje muy versátil y que se puede usar para casi cualquier cosa.
@@ -203,7 +215,7 @@ Los booleanos representa sólo dos valores: true (verdadero) o false (falso). Po
 
 **null y undefined:**
 
-dos tipos de datos que, aunque son similares, tienen ligeras diferencias. Son null y undefined.
+Dos tipos de datos que, aunque son similares, tienen ligeras diferencias. Son null y undefined.
 
 La particularidad de estos dos tipos de datos es que cada uno sólo tiene un valor. 
 El tipo null sólo puede tener el valor null y el tipo undefined sólo puede tener el valor undefined.
@@ -232,6 +244,7 @@ Un caso bastante ilustrativo para entender la diferencia entre null y undefined 
 
 
 **Symbol:**
+
 Symbol es un objeto incorporado en JavaScript cuyo constructor devuelve un símbolo primitivo. También se le llama valor Symbol o simplemente Symbol. La característica fundamental de los Symbols es que están garantizados para ser únicos.
 
 Propósito y uso:
@@ -272,6 +285,15 @@ El método Object.getOwnPropertySymbols() permite encontrar las propiedades de l
 
 En resumen, los Symbols son útiles para garantizar identificadores únicos en las propiedades de los objetos y para evitar colisiones de propiedades.
 
+
+Y existe también este tipo de dato denominado BigInt 
+
+**BigInt :**
+
+Es un tipo de dato de Javascript  que nace con la idea de permitir representar valores muy grandes, de una forma relativamente sencilla y compatible con lo que ya existe.
+
+
+Constructor	 :     BigInt(number) :	Devolvemos un número BigInt a partir de un  number pasado por parámetro.
 
 
 # ¿Cuáles son las tres funciones de String en JS?
@@ -583,7 +605,7 @@ console.log("He obtenido un", calificacion);
 ```
 Observa que lo que tenemos en este ejemplo son múltiples operadores ternarios anidados uno dentro de otro. El "valor falso" del primer operador ternario, es un nuevo operador ternario, que a su vez su valor falso es un nuevo operador ternario, y así con varios casos más.
 
-Aunque en principio puede resultar interesante porque es bastante compacto y se escribe poco código, se trata de una estructura y sintaxis extraña, por lo que recuerda que los operadores ternarios anidados no suelen estar muy bien vistos.
+
 
 
 
